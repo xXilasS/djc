@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D.J.C 💜 - In Loving Memory</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            backdrop-filter: blur(10px);
+            background: rgba(10, 10, 10, 0.8);
+            padding: 1.5rem 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.1);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #8b5cf6;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #e0e0e0;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(180deg, #1a1a1a 0%, #0f0f0f 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect fill="%23111" width="100" height="100"/><path d="M0 0L50 50M50 50L100 0M50 50L100 100M50 50L0 100" stroke="%23333" stroke-width="0.5" fill="none"/></svg>');
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 1.5s ease-in;
+            padding: 3rem 2rem;
+            background: rgba(20, 20, 20, 0.6);
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 300;
+            letter-spacing: 8px;
+            margin-bottom: 1rem;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero .dates {
+            font-size: 1.5rem;
+            color: #bbb;
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .hero .tagline {
+            font-size: 1.5rem;
+            font-style: italic;
+            color: #8b5cf6;
+            margin-bottom: 3rem;
+            font-weight: 400;
+            text-shadow: 0 2px 10px rgba(139, 92, 246, 0.3);
+        }
+
+        .hero .message {
+            font-size: 1.4rem;
+            font-weight: 400;
+            max-width: 600px;
+            margin: 0 auto;
+            color: #ddd;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 0;
+        }
+
+        section:not(.hero) {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 3rem;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        /* Why Section */
+        .why-content {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: #ccc;
+        }
+
+        /* Story Section */
+        .story-preview {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .story-image {
+            width: 100%;
+            aspect-ratio: 4/3;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #2a2a2a;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+            position: relative;
+        }
+
+        .story-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: saturate(1.05);
+        }
+
+        .story-image .story-label {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 0.8rem 1rem;
+            background: linear-gradient(180deg, rgba(10, 10, 10, 0) 0%, rgba(10, 10, 10, 0.7) 100%);
+            color: #e0e0e0;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .story-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        .story-text p {
+            margin-bottom: 2rem;
+            color: #bbb;
+            line-height: 1.8;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            border: 2px solid #8b5cf6;
+            color: #8b5cf6;
+            text-decoration: none;
+            transition: all 0.3s;
+            background: transparent;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background: #8b5cf6;
+            color: #0a0a0a;
+        }
+
+        /* Reality Section */
+        .reality {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.05) 0%, rgba(139, 92, 246, 0.02) 100%);
+            border-left: 4px solid #8b5cf6;
+        }
+
+        .reality-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .reality ul {
+            list-style: none;
+            margin-bottom: 3rem;
+        }
+
+        .reality li {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .reality li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #8b5cf6;
+            font-size: 2rem;
+            line-height: 1.3rem;
+        }
+
+        .reality .hashtag {
+            text-align: center;
+            font-size: 2rem;
+            color: #8b5cf6;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .reality .message {
+            text-align: center;
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+
+        /* Help Section */
+        .help-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .help-card {
+            background: #1a1a1a;
+            padding: 2.5rem;
+            border-radius: 4px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #2a2a2a;
+        }
+
+        .help-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.1);
+        }
+
+        .help-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #8b5cf6;
+        }
+
+        .help-card p {
+            margin-bottom: 1.5rem;
+            color: #bbb;
+        }
+
+        .help-note {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #aaa;
+            font-style: italic;
+        }
+
+        /* Community Section */
+        .community-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .community-card {
+            background: #1a1a1a;
+            padding: 2rem;
+            border-radius: 4px;
+            border: 1px solid #2a2a2a;
+        }
+
+        .community-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #8b5cf6;
+        }
+
+        .community-card p {
+            color: #bbb;
+            font-size: 0.95rem;
+        }
+
+        .community-message {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #aaa;
+            font-style: italic;
+        }
+
+        /* Support Section */
+        .support-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .support-actions {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0a0a;
+            padding: 4rem 0 2rem;
+            border-top: 1px solid rgba(139, 92, 246, 0.2);
+            text-align: center;
+        }
+
+        .footer-memorial {
+            margin-bottom: 2rem;
+        }
+
+        .footer-memorial h3 {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-memorial .dates {
+            color: #999;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #2a2a2a;
+        }
+
+        .footer-links a {
+            color: #999;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #8b5cf6;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Styles */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(10, 10, 10, 0.98);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+                letter-spacing: 4px;
+            }
+
+            .hero .dates {
+                font-size: 1.2rem;
+            }
+
+            .hero .message {
+                font-size: 1.1rem;
+            }
+
+            .story-preview,
+            .help-cards,
+            .community-cards {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .support-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo">D.J.C 💜</div>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#story">Story</a></li>
+                <li><a href="#help">Get Help</a></li>
+                <li><a href="#community">Community</a></li>
+                <li><a href="#support">Support</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>D.J.C 💜🕊️</h1>
+            <div class="dates">01•15•98 – 06•26•21</div>
+            <div class="tagline">Rest easy Big Pimpin</div>
+            <div class="message">More than a statistic. More than addiction.</div>
+        </div>
+    </section>
+
+    <section id="why">
+        <div class="container">
+            <h2>Why This Exists</h2>
+            <div class="why-content">
+                <p>This space honors someone real. Someone who laughed, skated, and mattered. The overdose crisis takes people we love and turns them into numbers. We're here to remember D.J.C as a person, not a statistic. We're here to talk about what happened, what's still happening, and how we can help each other through it.</p>
+                <p style="margin-top: 2rem;">We remember him here. And we work to make sure others don't face the same fate.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="story">
+        <div class="container">
+            <h2>His Story</h2>
+            <div class="story-preview">
+                <div class="story-image">
+                    <img src="101940194_3191750674197999_6272370410391786463_n.jpg" alt="D.J.C smiling with angel wings mural">
+                    <div class="story-label">A Life Worth Remembering</div>
+                </div>
+                <div class="story-text">
+                    <h3>A Life Worth Remembering</h3>
+                    <p>D.J.C was more than his struggles. He was a friend, a skater, someone who showed up. This is his story, told with the respect and honesty he deserves.</p>
+                    <a href="#" class="btn">Read His Story</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reality" class="reality">
+        <div class="container">
+            <h2>The Reality of Overdose</h2>
+            <div class="reality-content">
+                <ul>
+                    <li>Overdose is preventable</li>
+                    <li>Silence makes it worse</li>
+                    <li>Fentanyl changed everything</li>
+                </ul>
+                <div class="hashtag">#EndOverdose</div>
+                <div class="message">We need to talk about overdose.</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="help">
+        <div class="container">
+            <h2>Get Help Now</h2>
+            <div class="help-cards">
+                <div class="help-card">
+                    <h3>988</h3>
+                    <p>Suicide & Crisis Lifeline</p>
+                    <a href="tel:988" class="btn">Call 988</a>
+                </div>
+                <div class="help-card">
+                    <h3>Treatment</h3>
+                    <p>Find resources near you</p>
+                    <a href="https://www.samhsa.gov/find-help/national-helpline" class="btn" target="_blank">Find Help</a>
+                </div>
+                <div class="help-card">
+                    <h3>Narcan</h3>
+                    <p>Life-saving information</p>
+                    <a href="https://www.narcan.com/" class="btn" target="_blank">Learn More</a>
+                </div>
+            </div>
+            <p class="help-note">If you're worried about someone, reach out. That conversation could save a life.</p>
+        </div>
+    </section>
+
+    <section id="community">
+        <div class="container">
+            <h2>Community & Events</h2>
+            <div class="community-cards">
+                <div class="community-card">
+                    <h3>Skate Memorials</h3>
+                    <p>Regular sessions to remember, ride, and support each other.</p>
+                </div>
+                <div class="community-card">
+                    <h3>Awareness Rides</h3>
+                    <p>Taking the message to the streets where it matters most.</p>
+                </div>
+                <div class="community-card">
+                    <h3>Volunteer</h3>
+                    <p>Help us spread awareness and support those in need.</p>
+                </div>
+            </div>
+            <p class="community-message">This is skater territory. We look out for our own.</p>
+        </div>
+    </section>
+
+    <section id="support">
+        <div class="container">
+            <h2>Support The Mission</h2>
+            <div class="support-content">
+                <p>Help us honor D.J.C's memory and prevent future tragedies. Every contribution goes toward awareness, education, and support for those affected by addiction.</p>
+                <div class="support-actions">
+                    <a href="#" class="btn">Donate</a>
+                    <a href="#" class="btn">Volunteer</a>
+                    <a href="#" class="btn">Share</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-memorial">
+                <h3>In loving memory of D.J.C</h3>
+                <div class="dates">01•15•98 – 06•26•21</div>
+                <div>💜 #EndOverdose</div>
+            </div>
+            <div class="footer-links">
+                <a href="#">Contact</a>
+                <a href="#">Resources</a>
+                <a href="#">Nonprofit Info</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href && href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                        document.getElementById('navLinks').classList.remove('active');
+                    }
+                }
+            });
+        });
+
+        // Fade in sections on scroll
+        const sections = document.querySelectorAll('section:not(.hero)');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        sections.forEach(section => observer.observe(section));
+    </script>
+</body>
+</html>
